@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>Mobility & Foam Rolling · Helvetia Plan</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5C2238">
+<meta name="application-name" content="Helvetia Plan">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Helvetia Plan">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   DESIGN TOKENS
+   ============================ */
+:root {
+  color-scheme: light only;
+  /* Page & surfaces — mostly white with pink hints */
+  --page:        #FFFAFC;  /* page background, near-white pink */
+  --paper:       #FFFFFF;  /* card surfaces */
+  --blush:       #FFF0F5;  /* subtle pink wash */
+  --blush-2:     #FFE4EC;  /* slightly stronger pink wash */
+  --soft-pink:   #FCD5DF;  /* visible pink accent */
+  --rose:        #F4B6C8;  /* decorative pink */
+  --rose-deep:   #E08DA3;  /* stronger coral pink */
+
+  /* Text — dark, readable, but warm */
+  --text:        #1A0710;  /* near-black, body */
+  --text-2:      #3A1F2A;  /* secondary text */
+  --text-muted:  #5C3F4A;  /* labels, dates */
+  --heading:     #0F0309;  /* almost black, headings */
+  --mauve:       #5C2238;  /* italic accents, decorative text */
+  --wine:        #3A1525;  /* deep accents */
+
+  /* Mint accent (success states) */
+  --mint:        #B5CBB1;
+  --mint-deep:   #6F8E6F;
+  --mint-bg:     #EEF4EC;
+
+  /* Lines & dividers */
+  --line:        #F4DCE5;
+  --line-soft:   #FBEEF3;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Manrope', system-ui, -apple-system, sans-serif;
+  --font-italic:  'Cormorant Garamond', Georgia, serif;
+
+  /* Sizing */
+  --max-width: 1400px;
+  --sidebar-width: 280px;
+  --radius-sm: 6px;
+  --radius:    12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(92, 34, 56, 0.05), 0 1px 3px rgba(92, 34, 56, 0.04);
+  --shadow:    0 2px 8px rgba(92, 34, 56, 0.06), 0 4px 16px rgba(92, 34, 56, 0.04);
+  --shadow-lg: 0 8px 24px rgba(92, 34, 56, 0.08), 0 16px 48px rgba(92, 34, 56, 0.05);
+}
+
+/* ============================
+   RESET & BASE
+   ============================ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--page);
+  background-image:
+    radial-gradient(at 10% 0%, rgba(248, 200, 215, 0.20) 0, transparent 45%),
+    radial-gradient(at 95% 25%, rgba(255, 228, 236, 0.55) 0, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(252, 213, 223, 0.10) 0, transparent 45%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================
+   TYPOGRAPHY
+   ============================ */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  color: var(--heading);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); font-weight: 500; }
+h3 { font-size: 1.5rem; font-weight: 600; }
+h4 { font-size: 1.125rem; font-weight: 700; font-family: var(--font-body); color: var(--wine); letter-spacing: 0.005em; }
+
+p { margin-bottom: 1em; color: var(--text); }
+p + p { margin-top: 0; }
+
+em { font-family: var(--font-italic); font-style: italic; font-size: 1.08em; color: var(--mauve); font-weight: 600; }
+strong { color: var(--heading); font-weight: 700; }
+
+a {
+  color: var(--mauve);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--wine); }
+
+ul, ol { padding-left: 1.5em; margin-bottom: 1em; }
+li { margin-bottom: 0.5em; color: var(--text); }
+
+::selection { background: var(--soft-pink); color: var(--heading); }
+
+/* Decorative ornament */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--mauve);
+  font-size: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  letter-spacing: 0.4em;
+}
+.ornament::before, .ornament::after {
+  content: '';
+  flex: 0 0 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--rose-deep), transparent);
+}
+.ornament-mark { font-family: var(--font-display); font-size: 1.2rem; }
+
+/* Reading progress */
+.reading-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(to right, var(--soft-pink), var(--rose-deep), var(--mauve));
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* ============================
+   TOP HEADER
+   ============================ */
+.top-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(255, 250, 252, 0.92);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 12px 0;
+}
+.top-header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--heading);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+.header-brand:hover { color: var(--mauve); }
+.header-brand-mark {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--paper);
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.header-stats { display: flex; align-items: center; gap: 28px; }
+.header-stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.header-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.header-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+  font-weight: 700;
+}
+.menu-toggle {
+  display: none;
+  background: var(--blush);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--wine);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================
+   LAYOUT
+   ============================ */
+.layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 100px 24px 80px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  gap: 56px;
+  position: relative;
+}
+.sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding: 24px 0 24px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 2px; }
+.sidebar-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--mauve);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: 16px;
+  padding-left: 16px;
+  font-weight: 600;
+}
+.nav-list { list-style: none; padding: 0; }
+.nav-link {
+  display: block;
+  padding: 10px 16px;
+  color: var(--text-2);
+  border-left: 2px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: var(--heading);
+  background: var(--blush);
+  border-left-color: var(--rose);
+}
+.nav-link.active {
+  color: var(--heading);
+  background: linear-gradient(to right, var(--blush-2) 0%, transparent 100%);
+  border-left-color: var(--mauve);
+  font-weight: 700;
+}
+.nav-link-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--mauve);
+  font-weight: 700;
+  margin-right: 8px;
+  font-size: 0.85em;
+}
+.nav-link.active .nav-link-num { color: var(--wine); }
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 21, 37, 0.35);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sidebar-overlay.visible { opacity: 1; pointer-events: auto; }
+
+.main { min-width: 0; max-width: 880px; }
+section { margin-bottom: 56px; }
+
+.page-eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--mauve);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.page-title { margin-bottom: 16px; position: relative; }
+.page-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--rose-deep);
+  margin-top: 20px;
+  border-radius: 2px;
+}
+.page-lead {
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: var(--text);
+  font-weight: 500;
+  margin: 28px 0 40px;
+  max-width: 65ch;
+}
+.page-lead em { font-size: 1.08em; }
+
+/* Page nav (prev / next at bottom of each page) */
+.page-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.page-link {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s ease;
+  min-height: 88px;
+}
+.page-link:hover {
+  border-color: var(--rose-deep);
+  background: var(--blush);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.page-link.next { text-align: right; align-items: flex-end; }
+.page-link-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mauve);
+  margin-bottom: 6px;
+}
+.page-link-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+.page-link.empty { opacity: 0; pointer-events: none; }
+
+/* ============================
+   HERO (homepage only)
+   ============================ */
+.hero {
+  text-align: center;
+  padding: 56px 32px 48px;
+  margin-bottom: 56px;
+  position: relative;
+  background: linear-gradient(180deg, var(--blush) 0%, var(--blush-2) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -10%;
+  width: 60%; height: 100%;
+  background: radial-gradient(circle, rgba(244, 182, 200, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40%; right: -5%;
+  width: 50%; height: 80%;
+  background: radial-gradient(circle, rgba(252, 213, 223, 0.55) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--mauve);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.hero h1 { font-weight: 400; font-style: normal; margin-bottom: 24px; }
+.hero h1 em { font-size: 1em; color: var(--mauve); font-weight: 500; }
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text);
+  font-weight: 500;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+.hero-countdown {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.countdown-block { text-align: center; min-width: 60px; }
+.countdown-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 500;
+  color: var(--heading);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-top: 8px;
+  font-weight: 700;
+}
+.countdown-divider {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--rose), transparent);
+  align-self: stretch;
+}
+.race-meta {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--mauve);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ============================
+   TODAY CARD
+   ============================ */
+.today-card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 32px 32px 28px;
+  margin-bottom: 40px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rose-deep);
+  box-shadow: var(--shadow);
+}
+.today-header {
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+.today-eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--mauve);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.today-date {
+  font-family: var(--font-display);
+  color: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.today-week-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--blush-2);
+  color: var(--wine);
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.today-workout {
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.today-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* ============================
+   PAIN RULE CALLOUT (white card with pink trim)
+   ============================ */
+.pain-rule {
+  background: var(--paper);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--rose);
+  border-left: 4px solid var(--rose-deep);
+}
+.pain-rule::before {
+  content: '"';
+  position: absolute;
+  top: -40px; right: 24px;
+  font-family: var(--font-display);
+  font-size: 12rem;
+  color: var(--soft-pink);
+  opacity: 0.5;
+  line-height: 1;
+  pointer-events: none;
+}
+.pain-rule-eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--mauve);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+  position: relative;
+  font-weight: 600;
+}
+.pain-rule h3 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  position: relative;
+}
+.pain-rule p {
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  position: relative;
+  margin-bottom: 0;
+}
+.pain-rule strong { color: var(--wine); font-weight: 700; }
+
+/* ============================
+   DECISION GATES
+   ============================ */
+.gates {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+}
+.gates h3 {
+  font-family: var(--font-display);
+  margin-bottom: 8px;
+  color: var(--heading);
+}
+.gates-intro {
+  color: var(--text);
+  margin-bottom: 28px;
+  font-size: 0.98rem;
+}
+.gate-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.gate-track::before {
+  content: '';
+  position: absolute;
+  top: 22px; left: 12.5%; right: 12.5%;
+  height: 2px;
+  background: var(--line);
+  z-index: 0;
+}
+.gate-track::after {
+  content: '';
+  position: absolute;
+  top: 22px; left: 12.5%;
+  height: 2px;
+  width: var(--gate-progress, 0%);
+  background: linear-gradient(to right, var(--rose), var(--rose-deep));
+  z-index: 1;
+  transition: width 0.6s ease;
+}
+.gate { text-align: center; position: relative; z-index: 2; }
+.gate-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+.gate.passed .gate-circle {
+  background: linear-gradient(135deg, var(--mint-deep), var(--mint));
+  border-color: var(--mint-deep);
+  color: var(--paper);
+}
+.gate.current .gate-circle {
+  background: var(--paper);
+  border-color: var(--rose-deep);
+  color: var(--mauve);
+  box-shadow: 0 0 0 4px rgba(224, 141, 163, 0.18);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 141, 163, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(224, 141, 163, 0); }
+}
+.gate.failed .gate-circle {
+  background: var(--rose);
+  border-color: var(--rose-deep);
+  color: var(--paper);
+}
+.gate-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.gate-target {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.gate-target em { font-size: 0.92em; }
+.gate-buttons { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+/* ============================
+   BUTTONS
+   ============================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.btn-primary { background: var(--mauve); color: var(--paper); }
+.btn-primary:hover { background: var(--wine); color: var(--paper); transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-ghost { background: var(--paper); color: var(--wine); border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--blush); color: var(--heading); }
+.btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+.btn-tiny { padding: 4px 10px; font-size: 0.75rem; border-radius: 100px; }
+.btn-pass { background: var(--mint-deep); color: var(--paper); }
+.btn-pass:hover { background: #5C7A5C; color: var(--paper); }
+.btn-pass.active { background: #4D6A4D; box-shadow: inset 0 1px 3px rgba(0,0,0,0.15); }
+.btn-fail { background: var(--rose-deep); color: var(--paper); }
+.btn-fail:hover { background: #C97A8E; color: var(--paper); }
+.btn-fail.active { background: #B86577; box-shadow: inset 0 1px 3px rgba(0,0,0,0.15); }
+.btn-reset { background: transparent; color: var(--text-muted); border: 1px solid var(--line); }
+.btn-reset:hover { background: var(--blush); color: var(--mauve); }
+
+/* ============================
+   GENERAL CARDS
+   ============================ */
+.card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.card h3 { margin-bottom: 12px; }
+.card h4 { margin-top: 20px; margin-bottom: 10px; }
+.card h4:first-child { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+.card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+.card-feature { border-left: 3px solid var(--rose-deep); }
+.card-warning {
+  background: linear-gradient(135deg, var(--blush) 0%, var(--paper) 100%);
+  border-left: 3px solid var(--rose-deep);
+}
+.card-warning h4 { color: var(--mauve); }
+.pull-quote {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--wine);
+  font-weight: 600;
+  padding: 24px 0;
+  margin: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.pull-quote::before { content: '— '; color: var(--rose-deep); }
+.pull-quote::after { content: ' —'; color: var(--rose-deep); }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.grid-2 > .card { margin-bottom: 0; }
+
+/* ============================
+   WEEK CARDS (schedule)
+   ============================ */
+.week-card {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+.week-card:hover { box-shadow: var(--shadow); }
+.week-header {
+  padding: 24px 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--paper) 100%);
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+.week-card.open .week-header {
+  border-bottom-color: var(--line);
+  background: linear-gradient(135deg, var(--blush-2) 0%, var(--blush) 100%);
+}
+.week-header-main { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.week-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--mauve);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.week-title { font-family: var(--font-display); font-weight: 600; color: var(--heading); font-size: 1.25rem; margin: 0; }
+.week-dates { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.week-progress { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.week-progress-text { font-size: 0.78rem; color: var(--wine); font-weight: 700; font-variant-numeric: tabular-nums; }
+.week-progress-bar { width: 60px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.week-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--rose), var(--rose-deep));
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+.week-toggle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--mauve);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.week-card.open .week-toggle { transform: rotate(180deg); }
+.week-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.week-card.open .week-body { max-height: 5000px; }
+.week-goal {
+  padding: 16px 28px;
+  background: var(--blush);
+  border-bottom: 1px solid var(--line-soft);
+  font-style: italic;
+  font-family: var(--font-italic);
+  color: var(--wine);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.week-goal-label {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mauve);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ============================
+   DAY CARDS
+   ============================ */
+.days-grid { padding: 16px; }
+.day-card {
+  background: var(--page);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line-soft);
+  transition: all 0.25s ease;
+  position: relative;
+}
+.day-card.is-today {
+  background: linear-gradient(135deg, var(--blush) 0%, var(--paper) 100%);
+  border-color: var(--rose);
+  box-shadow: 0 0 0 1px var(--rose), 0 2px 8px rgba(244, 182, 200, 0.3);
+}
+.day-card.completed {
+  background: var(--mint-bg);
+  border-color: var(--mint);
+  opacity: 0.85;
+}
+.day-card.is-race {
+  background: linear-gradient(135deg, var(--blush-2) 0%, var(--blush) 100%);
+  border-color: var(--rose-deep);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--rose), 0 4px 16px rgba(252, 213, 223, 0.4);
+}
+.day-card.is-race .day-name { color: var(--heading); }
+.day-card.is-race .day-date { color: var(--wine); }
+.day-card.is-race .day-workout { color: var(--text); font-weight: 600; }
+
+.day-row { display: flex; align-items: flex-start; gap: 16px; }
+.day-checkbox {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+.day-checkbox:hover { border-color: var(--rose-deep); transform: scale(1.05); }
+.day-checkbox.checked { background: var(--mint-deep); border-color: var(--mint-deep); }
+.day-checkbox.checked::after { content: '✓'; color: var(--paper); font-weight: 700; font-size: 0.85rem; }
+.day-content { flex: 1; min-width: 0; }
+.day-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+.day-name { font-family: var(--font-display); font-weight: 600; color: var(--heading); font-size: 1rem; }
+.day-date { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+.today-pill {
+  display: inline-block;
+  background: var(--rose);
+  color: var(--wine);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.gate-pill {
+  display: inline-block;
+  background: var(--mauve);
+  color: var(--paper);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.day-workout { color: var(--text); font-size: 0.95rem; font-weight: 500; line-height: 1.55; margin-bottom: 0; }
+.day-extra {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: none;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.day-card.completed .day-extra,
+.day-card.is-today .day-extra { display: flex; }
+.pain-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.pain-scale { display: flex; gap: 4px; }
+.pain-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.pain-dot:hover { transform: scale(1.1); border-color: var(--mauve); }
+.pain-dot.active {
+  color: var(--paper);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px currentColor;
+}
+.pain-dot[data-level="0"].active { background: var(--mint-deep); border-color: var(--mint-deep); }
+.pain-dot[data-level="1"].active,
+.pain-dot[data-level="2"].active { background: #7A9678; border-color: #7A9678; }
+.pain-dot[data-level="3"].active,
+.pain-dot[data-level="4"].active { background: #C99775; border-color: #C99775; }
+.pain-dot[data-level="5"].active,
+.pain-dot[data-level="6"].active { background: var(--rose-deep); border-color: var(--rose-deep); }
+.pain-dot[data-level="7"].active,
+.pain-dot[data-level="8"].active,
+.pain-dot[data-level="9"].active,
+.pain-dot[data-level="10"].active { background: #A03D5A; border-color: #A03D5A; }
+
+/* ============================
+   STRENGTH PROGRAM
+   ============================ */
+.phase-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.phase-tab {
+  padding: 8px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.phase-tab:hover {
+  color: var(--heading);
+  background: var(--blush);
+  border-color: var(--rose);
+}
+.phase-tab.active {
+  background: var(--mauve);
+  color: var(--paper);
+  border-color: var(--mauve);
+}
+.phase-content { display: none; }
+.phase-content.active { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.workout-card {
+  background: var(--blush);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+.workout-card h4 {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+/* ============================
+   TABLES
+   ============================ */
+table.exercises {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+table.exercises th,
+table.exercises td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+table.exercises th {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mauve);
+  font-weight: 700;
+  border-bottom: 1px solid var(--rose);
+  background: var(--blush);
+}
+table.exercises tr:last-child td { border-bottom: none; }
+table.exercises tr:hover td { background: var(--blush); }
+table.exercises td:first-child { color: var(--heading); font-weight: 600; }
+table.race-plan {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.92rem;
+  background: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+table.race-plan th {
+  background: var(--mauve);
+  color: var(--paper);
+  padding: 12px 16px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+table.race-plan td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--text);
+}
+table.race-plan tr:last-child td { border-bottom: none; }
+table.race-plan tr.danger td { background: linear-gradient(to right, var(--blush) 0%, transparent 100%); }
+table.race-plan td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
+
+/* Course profile */
+.course-profile {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 24px 0;
+  border: 1px solid var(--line);
+}
+.course-profile svg { width: 100%; height: auto; display: block; }
+.course-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 2px; }
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--mauve);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.3s ease;
+}
+.fab.visible { opacity: 1; transform: translateY(0); }
+.fab:hover { background: var(--wine); transform: translateY(-2px); }
+
+/* Print */
+@media print {
+  .top-header, .sidebar, .fab, .reading-progress, .menu-toggle,
+  .day-checkbox, .pain-scale, .gate-buttons, .btn-reset, .btn,
+  .page-nav, .sidebar-overlay { display: none !important; }
+  body { background: white; }
+  .layout { grid-template-columns: 1fr; padding: 20px; }
+  .week-card { break-inside: avoid; }
+  .week-card .week-body { max-height: none !important; overflow: visible; }
+  a { color: var(--wine); border-bottom: none; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; padding-top: 90px; gap: 0; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 320px;
+    max-width: 85vw;
+    height: 100vh;
+    max-height: 100vh;
+    background: var(--page);
+    box-shadow: var(--shadow-lg);
+    z-index: 60;
+    padding: 80px 16px 24px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .header-stat:nth-child(2) { display: none; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .page-nav { grid-template-columns: 1fr; gap: 12px; }
+  .page-link.next { text-align: left; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .layout { padding-left: 16px; padding-right: 16px; }
+  .hero { padding: 36px 20px 32px; border-radius: var(--radius-lg); }
+  .hero-countdown { padding: 20px 16px; gap: 8px; }
+  .countdown-divider { display: none; }
+  .countdown-block { min-width: 50px; }
+  .header-brand { font-size: 0.95rem; }
+  .header-brand-mark { width: 28px; height: 28px; font-size: 12px; }
+  .header-stat-num { font-size: 1.15rem; }
+  .header-stats { gap: 12px; }
+  .card, .gates, .pain-rule, .today-card { padding: 24px 20px; }
+  .gate-track { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .gate-target { font-size: 0.72rem; }
+  .week-header { padding: 18px 20px; flex-wrap: wrap; }
+  .week-header-main { gap: 8px; }
+  .week-progress { order: 3; width: 100%; justify-content: flex-end; }
+  .week-title { font-size: 1.05rem; }
+  .day-card { padding: 16px; }
+  .pain-dot { width: 24px; height: 24px; font-size: 0.7rem; }
+  section { margin-bottom: 40px; }
+  table.exercises { font-size: 0.82rem; }
+  table.exercises th, table.exercises td { padding: 8px 10px; }
+  table.race-plan { font-size: 0.85rem; }
+  table.race-plan th, table.race-plan td { padding: 10px 12px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<header class="top-header">
+  <div class="top-header-inner">
+    <a class="header-brand" href="index.html">
+      <span class="header-brand-mark">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 L13.5 9.5 L21 8 L15 13 L18 21 L12 17 L6 21 L9 13 L3 8 L10.5 9.5 Z"/></svg>
+      </span>
+      <span>Helvetia Plan</span>
+    </a>
+    <div class="header-stats">
+      <div class="header-stat">
+        <span class="header-stat-num" id="headerDays">—</span>
+        <span class="header-stat-label">Days to Race</span>
+      </div>
+      <div class="header-stat">
+        <span class="header-stat-num" id="headerProgress">0%</span>
+        <span class="header-stat-label">Plan Complete</span>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">Navigate</div>
+    <ul class="nav-list">
+      <li><a class="nav-link" href="index.html"><span class="nav-link-num">i.</span>Today</a></li>
+      <li><a class="nav-link" href="schedule.html"><span class="nav-link-num">ii.</span>The 7-Week Schedule</a></li>
+      <li><a class="nav-link" href="anatomy.html"><span class="nav-link-num">iii.</span>What Happened</a></li>
+      <li><a class="nav-link" href="recovery.html"><span class="nav-link-num">iv.</span>Week 1 Recovery</a></li>
+      <li><a class="nav-link" href="strength.html"><span class="nav-link-num">v.</span>Strength Program</a></li>
+      <li><a class="nav-link active" href="mobility.html"><span class="nav-link-num">vi.</span>Mobility & Foam Rolling</a></li>
+      <li><a class="nav-link" href="course.html"><span class="nav-link-num">vii.</span>The Helvetia Course</a></li>
+      <li><a class="nav-link" href="form.html"><span class="nav-link-num">viii.</span>Form Fixes</a></li>
+      <li><a class="nav-link" href="race-day.html"><span class="nav-link-num">ix.</span>Race Day</a></li>
+      <li><a class="nav-link" href="prevention.html"><span class="nav-link-num">x.</span>Long-Term Prevention</a></li>
+    </ul>
+    <div style="margin-top: 28px; padding: 0 16px;">
+      <button class="btn btn-reset btn-sm" id="resetAll" style="width: 100%;">Reset All Progress</button>
+      <button class="btn btn-ghost btn-sm" onclick="window.print()" style="width: 100%; margin-top: 8px;">Print Plan</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section>
+    <div class="page-eyebrow">The soft-tissue truth</div>
+    <h1 class="page-title">Mobility & Foam Rolling</h1>
+    <p class="page-lead">Yes, buy a foam roller — but understand what it can and cannot do. The IT band has the tensile strength of soft steel; you cannot mechanically "release" it. What rolling <em>can</em> do is reduce tone in the muscles that pull on it.</p>
+
+      <div class="card card-feature">
+        <h4>Should you buy a foam roller? Yes — but understand what it can and cannot do.</h4>
+        <p>The IT band has the tensile strength of soft steel. Pepper et al. (2021) used shear-wave elastography in an RCT and found neither foam rolling nor stretching changed ITB tissue stiffness. <strong>You cannot mechanically "release" the IT band.</strong> What rolling <em>can</em> do is reduce tone in the muscles that pull on the ITB — TFL, glute max/med/min, vastus lateralis, quadriceps — and gate pain neurally for short windows.</p>
+        <p style="color: var(--mauve); font-weight: 700; margin-bottom: 0;">Critically: do NOT roll directly on the painful lateral knee or distal ITB during a flare. ITBS is a compression injury. Rolling adds compression. Roll the muscles that pull on the band; leave the painful site alone.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Recommended buys</h4>
+          <p><strong>Best overall:</strong> TriggerPoint GRID 1.0, 13-inch (medium-density textured, hollow core, ~$35–40).<br/><strong>Budget:</strong> Amazon Basics High-Density 36-inch (smooth, ~$20).<br/><strong>Add a $3 lacrosse ball</strong> for TFL, glutes, and piriformis — no foam roller can isolate small hip muscles the way a small ball can. A massage gun is a luxury, not a need.</p>
+        </div>
+        <div class="card">
+          <h4>Daily 15–20 minute routine</h4>
+          <p><strong>Soft-tissue (5 min):</strong> TFL with lacrosse ball 60–90 sec each side; glute max/med/min with lacrosse ball 60–90 sec each side; vastus lateralis with foam roller 60 sec; quads 60 sec each.</p>
+          <p><strong>Stretching (8–10 min, 30–45 sec × 2–3 reps):</strong> couch stretch (the highest-value stretch — squeeze the back glute hard), side-lying TFL stretch, supine figure-4 / pigeon, standing cross-leg ITB stretch, standing quad, supine hamstring.</p>
+          <p style="margin-bottom: 0;"><strong>Pre-run activation:</strong> clamshells 15 each, side-lying hip abduction 15 each, single-leg glute bridges 10 each, single-leg balance 30 sec each.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="page-nav"><a class="page-link prev" href="strength.html">
+        <span class="page-link-label">← Previous</span>
+        <span class="page-link-title">Strength Program</span>
+      </a><a class="page-link next" href="course.html">
+        <span class="page-link-label">Next →</span>
+        <span class="page-link-title">The Helvetia Course</span>
+      </a></nav>
+  </main>
+</div>
+
+<button class="fab" id="fab" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// Register service worker for offline support and home-screen install
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed:', err));
+  });
+}
+</script>
+
+<script>
+/* ============================
+   SHARED DATA + STORAGE
+   ============================ */
+const RACE_DATE = new Date('2026-06-13T08:00:00');
+
+const SCHEDULE = [
+  { week: 1, title: "De-load and pain control", dateRange: "Apr 27 – May 3",
+    goal: "Walking flat 30 min pain-free; uphill treadmill walking at 8–10% tolerated.",
+    days: [
+      { date: "2026-04-27", day: "Monday",   workout: "Total rest. Walk 10 min flat × 2. Ice 4–6×. Sleep 9 hours." },
+      { date: "2026-04-28", day: "Tuesday",  workout: "Walk 15 min flat. Ice 3×. Light upper body + core. Book PT appointment." },
+      { date: "2026-04-29", day: "Wednesday", workout: "If walking pain-free: 20 min walk + 10 min easy stationary bike. Begin Phase 1 strength circuit." },
+      { date: "2026-04-30", day: "Thursday", workout: "Pool: 20 min easy swim or aqua jog. Phase 1 strength." },
+      { date: "2026-05-01", day: "Friday",   workout: "Phase 1 strength circuit + 30 min walk." },
+      { date: "2026-05-02", day: "Saturday", workout: "First uphill treadmill walk: 8–10% grade, 20–30 min, slow pace." },
+      { date: "2026-05-03", day: "Sunday",   workout: "30–40 min easy bike or 20 min aqua jog + 10 min swim. Phase 1 strength. Foam roll glutes, TFL, quads only — never directly on the lateral knee." }
+    ]},
+  { week: 2, title: "Test runs with walk-run", dateRange: "May 4 – May 10",
+    goal: "3 mi walk-run pain-free, lateral knee 0/10 next morning.", gateAt: "2026-05-10",
+    days: [
+      { date: "2026-05-04", day: "Monday",   workout: "Phase 2 strength (light split squats added). 30 min easy bike." },
+      { date: "2026-05-05", day: "Tuesday",  workout: "Test Run #1: 1.5 mi total = 5 min walk WU, 8 × (1 min jog / 2 min walk), 5 min walk CD." },
+      { date: "2026-05-06", day: "Wednesday", workout: "Cross-train 30–40 min + Phase 2 strength." },
+      { date: "2026-05-07", day: "Thursday", workout: "Test Run #2: 2 mi with 8 × (2 min jog / 1 min walk). Cadence cue: 175–180 spm." },
+      { date: "2026-05-08", day: "Friday",   workout: "Rest or 20 min walk + light strength." },
+      { date: "2026-05-09", day: "Saturday", workout: "Run #3: 2.5–3 mi with (3 min jog / 1 min walk)." },
+      { date: "2026-05-10", day: "Sunday",   workout: "45 min cross-train + Phase 2 strength. ★ Decision Gate 1: 3 mi walk-run pain-free.", isGate: true }
+    ]},
+  { week: 3, title: "Continuous easy running", dateRange: "May 11 – May 17",
+    goal: "The critical go/no-go gate — 6 mi continuous pain-free.", gateAt: "2026-05-17",
+    days: [
+      { date: "2026-05-11", day: "Monday",   workout: "Off or 30 min bike + Phase 2 strength." },
+      { date: "2026-05-12", day: "Tuesday",  workout: "3 mi easy continuous on flat or soft surface." },
+      { date: "2026-05-13", day: "Wednesday", workout: "Cross-train 40 min + strength." },
+      { date: "2026-05-14", day: "Thursday", workout: "3.5 mi easy + 4 × 20-sec gentle strides (buildups to ~10K pace)." },
+      { date: "2026-05-15", day: "Friday",   workout: "Rest day. Mobility routine." },
+      { date: "2026-05-16", day: "Saturday", workout: "Long run: 5–6 mi very easy on flat soft surface." },
+      { date: "2026-05-17", day: "Sunday",   workout: "30–45 min easy bike or walk + Phase 2 strength. ★ CRITICAL GATE: 6 mi continuous pain-free.", isGate: true }
+    ]},
+  { week: 4, title: "Mileage builds, uphills introduced", dateRange: "May 18 – May 24",
+    goal: "8 mi rolling long run + uphill repeats pain-free. No downhill running yet.", gateAt: "2026-05-24",
+    days: [
+      { date: "2026-05-18", day: "Monday",   workout: "Off or 30 min bike + strength." },
+      { date: "2026-05-19", day: "Tuesday",  workout: "4 mi easy + 4 × 20-sec strides on flat." },
+      { date: "2026-05-20", day: "Wednesday", workout: "Uphill workout: 1 mi WU → 6 × 60-sec uphill at 5–7% grade with walk-down recovery → 1 mi CD. Total ~4 mi." },
+      { date: "2026-05-21", day: "Thursday", workout: "30–45 min cross-train + Phase 3 strength (lateral skater plyos introduced)." },
+      { date: "2026-05-22", day: "Friday",   workout: "3 mi easy." },
+      { date: "2026-05-23", day: "Saturday", workout: "Long run: 7–8 mi easy on gently rolling route. Walk steep downhills. Cadence cue throughout." },
+      { date: "2026-05-24", day: "Sunday",   workout: "45 min easy bike or aqua jog + Phase 2/3 strength. ★ Decision Gate 3: 8 mi rolling pain-free.", isGate: true }
+    ]},
+  { week: 5, title: "Peak volume + course-specific long run", dateRange: "May 25 – May 31",
+    goal: "9–10 mi long run with one moderate downhill AND a 3 mi tempo, both pain-free.", gateAt: "2026-05-31",
+    days: [
+      { date: "2026-05-25", day: "Monday",   workout: "Off + Phase 3 strength (light)." },
+      { date: "2026-05-26", day: "Tuesday",  workout: "4–5 mi easy + 6 × 20-sec strides." },
+      { date: "2026-05-27", day: "Wednesday", workout: "Race-pace tempo: 1 mi WU → 3 mi at HM goal effort (RPE 7/10, NOT all-out) → 1 mi CD. Flat-to-rolling." },
+      { date: "2026-05-28", day: "Thursday", workout: "Cross-train 30–40 min + strength." },
+      { date: "2026-05-29", day: "Friday",   workout: "3 mi easy." },
+      { date: "2026-05-30", day: "Saturday", workout: "Peak long run: 9–10 mi with one moderate downhill (200–300 ft over 1+ mi) inserted in middle miles to rehearse the Helvetia descent. Practice short steps, quick cadence, no braking." },
+      { date: "2026-05-31", day: "Sunday",   workout: "45 min easy bike + light strength. ★ Decision Gate 4: peak long run + tempo both pain-free.", isGate: true }
+    ]},
+  { week: 6, title: "Begin taper, last quality work", dateRange: "Jun 1 – Jun 7",
+    goal: "Cut volume ~30%. Last hard workout 10 days out from the race.",
+    days: [
+      { date: "2026-06-01", day: "Monday",   workout: "Off + light strength." },
+      { date: "2026-06-02", day: "Tuesday",  workout: "4 mi easy + 4 strides." },
+      { date: "2026-06-03", day: "Wednesday", workout: "Final quality workout: 1 mi WU → 2 × 1 mi at HM goal pace, 3 min jog recovery → 1 mi CD. ~5 mi." },
+      { date: "2026-06-04", day: "Thursday", workout: "30 min easy cross-train + light strength." },
+      { date: "2026-06-05", day: "Friday",   workout: "Off or 2 mi shake-out." },
+      { date: "2026-06-06", day: "Saturday", workout: "Final medium-long run: 6–7 mi with last 1–2 mi at goal HM pace on rolling terrain." },
+      { date: "2026-06-07", day: "Sunday",   workout: "30 min easy bike or walk." }
+    ]},
+  { week: 7, title: "Race week", dateRange: "Jun 8 – Jun 13",
+    goal: "Stay sharp, stay rested, trust the work.",
+    days: [
+      { date: "2026-06-08", day: "Monday",   workout: "3 mi easy + 4 strides. Bodyweight strength only — very light." },
+      { date: "2026-06-09", day: "Tuesday",  workout: "Off or 30 min easy bike." },
+      { date: "2026-06-10", day: "Wednesday", workout: "3 mi easy with 3 × 30-sec at goal HM pace mid-run." },
+      { date: "2026-06-11", day: "Thursday", workout: "Off. Packet pickup at Portland Running Co. (Beaverton). Hydrate, normal carb intake." },
+      { date: "2026-06-12", day: "Friday",   workout: "2 mi shake-out + 4 × 20-sec strides. Sleep priority. Lay out gear." },
+      { date: "2026-06-13", day: "Saturday", workout: "★ HELVETIA HALF MARATHON · 8:00 AM start. You earned this.", isRace: true }
+    ]}
+];
+
+const STORAGE_KEY = 'helvetiaPlanProgress_v1';
+const GATES_KEY = 'helvetiaPlanGates_v1';
+
+function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; } }
+function saveProgress(d) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (e) {} }
+function loadGates() { try { return JSON.parse(localStorage.getItem(GATES_KEY) || '{}'); } catch (e) { return {}; } }
+function saveGates(d) { try { localStorage.setItem(GATES_KEY, JSON.stringify(d)); } catch (e) {} }
+
+let progress = loadProgress();
+let gates = loadGates();
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function formatLongDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+function formatShortDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+/* ============================
+   COUNTDOWN (header on every page)
+   ============================ */
+function updateCountdown() {
+  const now = new Date();
+  const diffMs = RACE_DATE - now;
+  if (diffMs <= 0) {
+    setText('cdWeeks', '0'); setText('cdDays', '0'); setText('cdHours', '0'); setText('headerDays', '0');
+    return;
+  }
+  const totalDays = Math.floor(diffMs / 86400000);
+  const weeks = Math.floor(totalDays / 7), days = totalDays % 7;
+  const hours = Math.floor((diffMs % 86400000) / 3600000);
+  setText('cdWeeks', weeks); setText('cdDays', days); setText('cdHours', hours);
+  setText('headerDays', totalDays);
+}
+function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+
+/* ============================
+   HEADER PROGRESS PERCENT
+   ============================ */
+function updateOverallProgress() {
+  const total = SCHEDULE.reduce((s, w) => s + w.days.length, 0);
+  const done = Object.values(progress).filter(p => p.completed).length;
+  setText('headerProgress', Math.round((done / total) * 100) + '%');
+}
+
+/* ============================
+   TODAY HELPERS (used on index)
+   ============================ */
+function findToday() {
+  const t = todayISO();
+  for (const week of SCHEDULE) for (const day of week.days) if (day.date === t) return { week, day };
+  if (t < SCHEDULE[0].days[0].date) return { week: SCHEDULE[0], day: SCHEDULE[0].days[0], future: true };
+  return null;
+}
+
+function setupTodayCard() {
+  if (!document.getElementById('todayDate')) return;
+  const t = todayISO();
+  const found = findToday();
+  setText('todayDate', formatLongDate(t));
+  if (!found) {
+    setText('todayWeek', 'Plan complete');
+    setText('todayWorkout', "You're past June 13 — congratulations on the race! Time to plan what's next.");
+    const btn = document.getElementById('markTodayBtn'); if (btn) btn.style.display = 'none';
+    return;
+  }
+  setText('todayWeek', `Week ${found.week.week} · ${found.week.title}`);
+  setText('todayWorkout', found.day.workout);
+  const btn = document.getElementById('markTodayBtn');
+  if (btn) {
+    if (progress[t]?.completed) {
+      btn.textContent = '✓ Marked done — undo';
+      btn.classList.add('btn-pass'); btn.classList.remove('btn-ghost');
+    } else {
+      btn.textContent = 'Mark today done';
+      btn.classList.remove('btn-pass'); btn.classList.add('btn-ghost');
+    }
+    btn.onclick = () => {
+      if (!progress[t]) progress[t] = {};
+      progress[t].completed = !progress[t].completed;
+      saveProgress(progress); setupTodayCard(); updateOverallProgress();
+      if (typeof renderSchedule === 'function') renderSchedule();
+    };
+  }
+}
+
+/* ============================
+   GATES
+   ============================ */
+function setupGates() {
+  const track = document.getElementById('gateTrack');
+  if (!track) return;
+  let passed = 0;
+  for (let i = 1; i <= 4; i++) {
+    const el = track.querySelector(`[data-gate="${i}"]`);
+    if (!el) continue;
+    el.classList.remove('passed', 'current', 'failed');
+    if (gates[i] === 'pass') { el.classList.add('passed'); passed++; }
+    else if (gates[i] === 'fail') el.classList.add('failed');
+  }
+  const t = todayISO();
+  const dates = ['2026-05-10', '2026-05-17', '2026-05-24', '2026-05-31'];
+  for (let i = 1; i <= 4; i++) {
+    if (!gates[i] && t >= dates[i - 1]) { track.querySelector(`[data-gate="${i}"]`)?.classList.add('current'); break; }
+    if (!gates[i] && i === 1 && t < dates[0]) { track.querySelector(`[data-gate="${i}"]`)?.classList.add('current'); break; }
+  }
+  track.style.setProperty('--gate-progress', (passed / 4) * 100 + '%');
+}
+
+document.addEventListener('click', (e) => {
+  const passBtn = e.target.closest('[data-gate-pass]');
+  const failBtn = e.target.closest('[data-gate-fail]');
+  if (passBtn) {
+    const id = passBtn.dataset.gatePass;
+    gates[id] = gates[id] === 'pass' ? null : 'pass';
+    saveGates(gates); setupGates();
+  } else if (failBtn) {
+    const id = failBtn.dataset.gateFail;
+    gates[id] = gates[id] === 'fail' ? null : 'fail';
+    saveGates(gates); setupGates();
+  }
+});
+
+/* ============================
+   SCHEDULE RENDER (for schedule.html)
+   ============================ */
+function renderSchedule() {
+  const container = document.getElementById('scheduleContainer');
+  if (!container) return;
+  const t = todayISO();
+  let currentWeekIdx = SCHEDULE.findIndex(w => w.days.some(d => d.date === t));
+  if (currentWeekIdx === -1) currentWeekIdx = t < SCHEDULE[0].days[0].date ? 0 : SCHEDULE.length - 1;
+
+  container.innerHTML = SCHEDULE.map((week, wIdx) => {
+    const completed = week.days.filter(d => progress[d.date]?.completed).length;
+    const pct = Math.round((completed / week.days.length) * 100);
+    const isOpen = wIdx === currentWeekIdx;
+    return `
+      <div class="week-card ${isOpen ? 'open' : ''}" data-week="${week.week}">
+        <div class="week-header" data-week-toggle="${week.week}">
+          <div class="week-header-main">
+            <span class="week-num">No. ${String(week.week).padStart(2, '0')}</span>
+            <h3 class="week-title">${week.title}</h3>
+            <span class="week-dates">· ${week.dateRange}</span>
+          </div>
+          <div class="week-progress">
+            <span class="week-progress-text">${completed}/${week.days.length}</span>
+            <div class="week-progress-bar"><div class="week-progress-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="week-toggle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="week-body">
+          <div class="week-goal">
+            <span class="week-goal-label">Goal</span>
+            ${week.goal}
+          </div>
+          <div class="days-grid">
+            ${week.days.map(day => renderDay(day)).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('[data-week-toggle]').forEach(h => {
+    h.addEventListener('click', (e) => {
+      if (e.target.closest('.day-checkbox') || e.target.closest('.pain-dot')) return;
+      h.closest('.week-card').classList.toggle('open');
+    });
+  });
+  container.querySelectorAll('.day-checkbox').forEach(box => {
+    box.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = box.dataset.date;
+      if (!progress[d]) progress[d] = {};
+      progress[d].completed = !progress[d].completed;
+      saveProgress(progress); renderSchedule(); setupTodayCard(); updateOverallProgress();
+    });
+  });
+  container.querySelectorAll('.pain-dot').forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const d = dot.dataset.date;
+      const lvl = parseInt(dot.dataset.level, 10);
+      if (!progress[d]) progress[d] = {};
+      progress[d].pain = (progress[d].pain === lvl) ? null : lvl;
+      saveProgress(progress); renderSchedule();
+    });
+  });
+}
+
+function renderDay(day) {
+  const t = todayISO();
+  const isToday = day.date === t;
+  const p = progress[day.date] || {};
+  const completed = !!p.completed;
+  const pain = p.pain;
+  const isRace = day.isRace, isGate = day.isGate;
+  const cls = ['day-card'];
+  if (isToday) cls.push('is-today');
+  if (completed && !isToday) cls.push('completed');
+  if (isRace) cls.push('is-race');
+  return `
+    <div class="${cls.join(' ')}">
+      <div class="day-row">
+        <div class="day-checkbox ${completed ? 'checked' : ''}" data-date="${day.date}" role="checkbox" aria-checked="${completed}"></div>
+        <div class="day-content">
+          <div class="day-meta">
+            <span class="day-name">${day.day}</span>
+            <span class="day-date">${formatShortDate(day.date)}</span>
+            ${isToday ? '<span class="today-pill">Today</span>' : ''}
+            ${isGate ? '<span class="gate-pill">Gate</span>' : ''}
+          </div>
+          <p class="day-workout">${day.workout}</p>
+          <div class="day-extra">
+            <span class="pain-label">Knee</span>
+            <div class="pain-scale">
+              ${[0,1,2,3,4,5,6,7,8,9,10].map(n => `
+                <div class="pain-dot ${pain === n ? 'active' : ''}" data-date="${day.date}" data-level="${n}" title="${n}/10">${n}</div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================
+   PHASE TABS (strength.html)
+   ============================ */
+function setupPhaseTabs() {
+  const tabs = document.querySelectorAll('.phase-tab');
+  if (!tabs.length) return;
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const phase = tab.dataset.phase;
+      document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.phase-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.phase-content[data-phase="${phase}"]`)?.classList.add('active');
+    });
+  });
+}
+
+/* ============================
+   SIDEBAR / MOBILE MENU
+   ============================ */
+function setupSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const toggle = document.getElementById('menuToggle');
+  if (!sidebar || !overlay || !toggle) return;
+  const close = () => { sidebar.classList.remove('open'); overlay.classList.remove('visible'); };
+  const open = () => { sidebar.classList.add('open'); overlay.classList.add('visible'); };
+  toggle.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+  overlay.addEventListener('click', close);
+  // Page-link clicks on mobile: just close sidebar (real navigation will happen)
+  sidebar.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { if (window.innerWidth <= 1024) close(); });
+  });
+}
+
+/* ============================
+   READING PROGRESS BAR + FAB
+   ============================ */
+function setupScrollEffects() {
+  const bar = document.getElementById('readingProgress');
+  const fab = document.getElementById('fab');
+  if (fab) fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  const update = () => {
+    if (bar) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }
+    if (fab) fab.classList.toggle('visible', window.scrollY > 600);
+  };
+  window.addEventListener('scroll', update);
+  update();
+}
+
+/* ============================
+   RESET ALL
+   ============================ */
+function setupReset() {
+  const btn = document.getElementById('resetAll');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (confirm('Clear all workout completions, pain logs, and decision-gate marks? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(GATES_KEY);
+      progress = {}; gates = {};
+      if (typeof renderSchedule === 'function') renderSchedule();
+      setupGates(); setupTodayCard(); updateOverallProgress();
+    }
+  });
+}
+
+/* ============================
+   INIT
+   ============================ */
+document.addEventListener('DOMContentLoaded', () => {
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+  setupTodayCard();
+  setupGates();
+  renderSchedule();
+  setupPhaseTabs();
+  setupSidebar();
+  setupScrollEffects();
+  setupReset();
+  updateOverallProgress();
+});
+
+</script>
+</body>
+</html>
